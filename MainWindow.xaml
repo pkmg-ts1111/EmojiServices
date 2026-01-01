@@ -1,0 +1,98 @@
+﻿<Window x:Class="EmojiServices.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="EmojiServices" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+    <DockPanel>
+        <!-- Menu -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="Open..." Click="MenuOpen_Click"/>
+                <Separator/>
+                <MenuItem x:Name="menuSaveIcon" Header="Save icon file" IsCheckable="True" Click="MenuSaveIcon_Click"/>
+                <Separator/>
+                <MenuItem Header="Exit" Click="MenuExit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Version">
+                <MenuItem x:Name="menu10_0" Header="10.0" Click="MenuVersion_Click" Tag="10.0"/>
+                <MenuItem x:Name="menu11_0" Header="11.0" Click="MenuVersion_Click" Tag="11.0"/>
+                <MenuItem x:Name="menu12_0" Header="12.0" Click="MenuVersion_Click" Tag="12.0"/>
+                <MenuItem x:Name="menu12_1" Header="12.1" Click="MenuVersion_Click" Tag="12.1" IsChecked="True"/>
+                <MenuItem x:Name="menu13_0" Header="13.0" Click="MenuVersion_Click" Tag="13.0"/>
+                <MenuItem x:Name="menu14_0" Header="14.0" Click="MenuVersion_Click" Tag="14.0"/>
+                <MenuItem x:Name="menu15_0" Header="15.0" Click="MenuVersion_Click" Tag="15.0"/>
+                <MenuItem x:Name="menu15_1" Header="15.1" Click="MenuVersion_Click" Tag="15.1"/>
+                <MenuItem x:Name="menu16_0" Header="16.0" Click="MenuVersion_Click" Tag="16.0"/>
+                <MenuItem x:Name="menu17_0" Header="17.0" Click="MenuVersion_Click" Tag="17.0"/>
+            </MenuItem>
+            <MenuItem Header="Size">
+                <MenuItem x:Name="menuSize96" Header="96x96" Click="MenuSize_Click" Tag="96"/>
+                <MenuItem x:Name="menuSize128" Header="128x128" Click="MenuSize_Click" Tag="128" IsChecked="True"/>
+                <MenuItem x:Name="menuSize192" Header="192x192" Click="MenuSize_Click" Tag="192"/>
+                <MenuItem x:Name="menuSize256" Header="256x256" Click="MenuSize_Click" Tag="256"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Status Bar -->
+        <StatusBar DockPanel.Dock="Bottom" Height="25" Background="#F5F5F5">
+            <StatusBarItem>
+                <TextBlock x:Name="txtStatus" Text="Ready"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- Main Content -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- TabControl for Groups -->
+            <TabControl x:Name="tabControl" Grid.Row="0" Height="30" 
+                        SelectionChanged="TabControl_SelectionChanged"/>
+
+            <!-- TreeView and ListView -->
+            <DockPanel Grid.Row="1">
+                <Border DockPanel.Dock="Left" Width="250" BorderBrush="#CCCCCC" BorderThickness="0,0,1,0">
+                    <TreeView x:Name="treeView" 
+                              SelectedItemChanged="TreeView_SelectedItemChanged"
+                              Margin="5"/>
+                </Border>
+
+                <Border BorderBrush="#CCCCCC" BorderThickness="1" Margin="5">
+                    <ListView x:Name="listView" 
+                              MouseDoubleClick="ListView_MouseDoubleClick"
+                              Background="White">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Emoji" Width="80">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding EmojiChar}" 
+                                                       FontSize="32" 
+                                                       FontFamily="Segoe UI Emoji"
+                                                       HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="Name" Width="400" DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="Code Point" Width="300" DisplayMemberBinding="{Binding CodePoint}"/>
+                            </GridView>
+                        </ListView.View>
+                        <ListView.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Copy to Clipboard" Click="MenuCopyToClipboard_Click"/>
+                                <MenuItem Header="Add to Favorites" Click="MenuAddToFavorites_Click"/>
+                            </ContextMenu>
+                        </ListView.ContextMenu>
+                    </ListView>
+                </Border>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>
